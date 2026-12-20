@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Work Done Problem Solver</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.5}label{display:block;margin:.8rem 0}input{width:100%;padding:.6rem;font-size:1rem}button{padding:.7rem 1.2rem;font-size:1rem;cursor:pointer}#out{background:#eef6ff;padding:1rem;border-radius:8px;white-space:pre-wrap}</style>
+</head>
+<body>
+<h1>Work Done Problem Solver</h1>
+<p>Work done is force multiplied by distance moved in the direction of the force: <strong>W = F × d</strong>.</p>
+<label>Force, F (N)<input id="f" type="number" step="any" value="50"></label>
+<label>Distance, d (m)<input id="d" type="number" step="any" value="8"></label>
+<button onclick="solve()">Solve</button>
+<h2>Worked steps</h2>
+<p id="out">Enter values and choose Solve.</p>
+<h2>Practice questions</h2>
+<ol><li>A force of 20 N pushes a box 6 m. Find the work done.</li><li>Work of 240 J is done by a 30 N force. Find the distance.</li><li>Work of 500 J is done over 10 m. Find the force.</li></ol>
+<details><summary>Answers</summary><p>120 J; 8 m; 50 N.</p></details>
+<script>
+function solve(){
+ const f=parseFloat(document.getElementById('f').value),d=parseFloat(document.getElementById('d').value),out=document.getElementById('out');
+ if(!isFinite(f)||!isFinite(d)||d<0){out.textContent='Please enter a force and a non-negative distance.';return;}
+ const w=f*d;
+ out.textContent='W = F × d\nW = '+f+' × '+d+'\nW = '+w+' J.';
+}
+solve();
+</script>
+</body>
+</html>
